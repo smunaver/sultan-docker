@@ -1,0 +1,18 @@
+mkdir ubuntu-git-system
+
+nano Dockerfile
+# Use a base image that is configured to run systemd as the init process
+FROM trfore/docker-ubuntu2404-systemd:latest
+
+# Install Git and any other required packages
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+# The base image's ENTRYPOINT should already be configured to run systemd
+# ENTRYPOINT ["/lib/systemd/systemd"]
+
+
+  docker build -t sultan-systemd-git-image .
+
+  (base) PS D:\sultan-development\dockerfiles-customimages> docker images
+REPOSITORY                 TAG       IMAGE ID       CREATED         SIZE
+sultan-systemd-git-image   latest    e85f2cd36875   5 minutes ago   434MB
